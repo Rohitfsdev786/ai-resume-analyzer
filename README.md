@@ -1,33 +1,49 @@
-# AI Resume Analyzer
+AI Resume Analyzer
 
-PDF resume upload karo, Gemini AI se score, skills aur suggestions pao.
-Stack: React, Vite, React Router, Axios, Node.js, Express, MongoDB, Mongoose, Multer, pdf-parse, Gemini API.
+A full stack web app that reviews a PDF resume with Google Gemini and returns a score, skill analysis and improvement suggestions for a target job role.
 
-## Chahiye
-- Node.js 22 ya naya
-- MongoDB (local ya MongoDB Atlas)
-- Gemini API key: https://aistudio.google.com/apikey
+Features
+PDF resume upload (up to 2 MB)
+AI score out of 100 for the chosen role
+Identified skills, key strengths, missing skills and suggestions
+Analysis history with delete options, separated per browser
+Automatic fallback to another Gemini model when one is busy
+Tech Stack
+Frontend: React, Vite, React Router, Axios, CSS
+Backend: Node.js, Express, Multer, pdf-parse
+Database: MongoDB with Mongoose
+AI: Google Gemini API
+How It Works
 
-## Run
-Terminal 1:
+PDF upload → text extraction → Gemini analysis (JSON) → saved in MongoDB → report shown in React
 
-    cd server
-    npm install
-    cp .env.example .env     # Windows: copy .env.example .env
-    npm run dev
+Getting Started
+Requirements
+Node.js 22 or newer
+MongoDB (local or MongoDB Atlas)
+A Gemini API key
+Backend
+bash
+cd server
+npm install
+cp .env.example .env    # Windows: copy .env.example .env
 
-`.env` me apni key aur MongoDB URI daalo, phir server dobara start karo.
+Add your MONGO_URI and GEMINI_API_KEY to .env, then run:
 
-Terminal 2:
+bash
+npm run dev
+Frontend
+bash
+cd client
+npm install
+npm run dev
 
-    cd client
-    npm install
-    npm run dev
+Open http://localhost:5173
 
-Browser: http://localhost:5173
+Limitations
 
-## Flow
-PDF -> Multer -> pdf-parse -> Gemini (JSON) -> MongoDB -> React
+There is no login system yet. History is linked to an ID stored in the browser.
 
-## Note
-History sabhi users ki ek hi hai (login nahi hai). Online deploy karne se pehle login add karo.
+Author
+
+Rohit Kumar: GitHub · LinkedIn
