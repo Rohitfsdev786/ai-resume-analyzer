@@ -37,7 +37,7 @@ bash
 cd client
 npm install
 npm run dev
-
+open  Open http://localhost:5173
 Open https://ai-resume-analyzer-jade-eta.vercel.app
 
 Limitations
