@@ -16,7 +16,7 @@ if (!MONGO_URI || !GEMINI_API_KEY) {
 
 const app = express();
 app.set('trust proxy', 1);
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: ['http://localhost:5173', 'https://ai-resume-analyzer-jade-eta.vercel.app'] }));
 
 // Protects the Gemini quota: 10 analyses per IP every 15 minutes
 const analyzeLimit = rateLimit({
